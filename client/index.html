@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gemini AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    const savedTheme = localStorage.getItem("gemini-chatbot-theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="app-card">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Realtime AI Assistant</p>
+          <h1>Gemini Chatbot</h1>
+          <p class="subtitle">
+            Ask follow-up questions naturally and keep your conversation flowing
+            with a clean, focused workspace.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          API Connected
+        </div>
+      </header>
+
+      <section class="chat-panel">
+        <div class="chat-panel-header">
+          <div>
+            <h2>Conversation</h2>
+            <p>Switch between saved sessions and keep each thread separate.</p>
+          </div>
+          <div class="panel-actions">
+            <button
+              type="button"
+              id="new-session-button"
+              class="secondary-action"
+            >
+              New Chat
+            </button>
+            <button
+              type="button"
+              id="theme-toggle"
+              class="theme-toggle"
+              aria-label="Switch theme"
+              aria-pressed="false"
+            >
+              <span class="theme-toggle-icon" aria-hidden="true">Sun</span>
+              <span class="theme-toggle-label">Light Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <aside class="sessions-panel" aria-label="Saved chat sessions">
+            <div class="sessions-panel-header">
+              <h3>Sessions</h3>
+              <p>Stored in your browser</p>
+            </div>
+            <div id="session-list" class="session-list"></div>
+          </aside>
+
+          <div id="chat-box" class="chat-box" aria-live="polite"></div>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="user-input">Type your message</label>
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Ask Gemini anything..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
